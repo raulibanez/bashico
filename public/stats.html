@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BashICO - Tus estadisticas</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background: linear-gradient(to right, #3a1c71, #d76d77, #ffaf7b);
+      }
+      .container {
+        max-width: 55rem;
+        margin: 0 auto;
+        margin-top: 1.5rem;
+        margin-bottom: 2rem;
+        background-color: rgba(255, 255, 255, 1);
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(255, 255, 255, 0.78);
+      }
+      h1 {
+        color: #333;
+        text-align: center;
+      }
+      .stats-section {
+        margin-bottom: 30px;
+      }
+
+      h2 {
+        color: #444;
+        border-bottom: 1px solid #eee;
+        padding-bottom: 5px;
+      }
+      .command-card {
+        margin-bottom: 15px;
+        padding: 10px;
+        padding-bottom: 6px;
+        background-color: #e9e9e9;
+        box-shadow: 0px 0px 10px #e1e1e1;
+        border-radius: 5px;
+        display: flex;
+        flex-direction: row;
+      }
+      .command-name {
+        font-weight: bold;
+        font-size: 25px;
+        margin-bottom: 5px;
+        margin-left: 5px;
+        margin-right: 20px;
+        line-height: 38px;
+      }
+      .progress-container {
+        width: 100%;
+        background-color: #f14545;
+        border-radius: 5px;
+        margin-bottom: 5px;
+      }
+      .progress-bar {
+        height: 39px;
+        border-radius: 5px 0px 0px 5px;
+        background-color: #4caf50;
+        text-align: center;
+        color: white;
+        line-height: 40px;
+        font-size: 20px;
+        font-weight: 500;
+      }
+      .stats-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: #666;
+      }
+      .category-tag {
+        display: none;
+        padding: 2px 6px;
+        background-color: #c3d9e3;
+        color: #2f4956;
+        border-radius: 3px;
+        font-size: 12px;
+        margin-left: 10px;
+      }
+      .difficulty-tag {
+        display: none;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-size: 12px;
+        margin-left: 5px;
+        background-color: #fdd669;
+        color: #000000;
+      }
+      .low {
+        background-color: #e8f5e9;
+        color: #2e7d32;
+      }
+      .medium {
+        background-color: #fff8e1;
+        color: #f57f17;
+      }
+      .high {
+        background-color: #ffebee;
+        color: #c62828;
+      }
+      .summary {
+        display: flex;
+        justify-content: space-around;
+        margin: 20px 0;
+        flex-wrap: wrap;
+      }
+      .summary-item {
+        text-align: center;
+        padding: 10px;
+        min-width: 120px;
+      }
+      .summary-value {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+      }
+      .summary-label {
+        font-size: 14px;
+        color: #666;
+      }
+
+      .boton-btn {
+        position: absolute;
+        opacity: 0.9;
+        right: 1rem;
+        top: 1rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        background: rgba(238, 238, 238, 1);
+        color: black;
+        border-radius: 5px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        line-height: 8px;
+        cursor: pointer;
+        transition: 0.2s all;
+        box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+      }
+
+      .boton-btn:hover {
+        background: rgb(200, 200, 200);
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+  <body>
+    <a href="/" rel="noopener">
+      <button class="boton-btn" id="home-btn">🔙</button>
+    </a>
+    <div class="container">
+      <h1>Tus estadisticas</h1>
+
+      <div class="summary">
+        <div class="summary-item">
+          <div class="summary-value" id="attempts">0</div>
+          <div class="summary-label">preguntas contestadas</div>
+        </div>
+        <div class="summary-item">
+          <div class="summary-value" id="success-rate">0%</div>
+          <div class="summary-label">Tasa de acierto</div>
+        </div>
+      </div>
+
+      <div class="stats-section">
+        <div id="commands-stats"></div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const statsData = JSON.parse(localStorage.getItem("rspss")) || [];
+
+        // Procesar los datos
+        const commandStats = {};
+        const categoryStats = {};
+        const difficultyStats = {};
+        let totalQuestions = 0;
+        let correctAnswers = 0;
+        let uniqueCommands = new Set();
+
+        statsData.forEach((attempt) => {
+          attempt.respuestas.forEach((answer) => {
+            totalQuestions++;
+            if (answer.correcta) correctAnswers++;
+
+            // Procesar cada comando en la respuesta
+            answer.cmds.forEach((cmd) => {
+              uniqueCommands.add(cmd);
+
+              // Estadísticas por comando
+              if (!commandStats[cmd]) {
+                commandStats[cmd] = {
+                  correct: 0,
+                  total: 0,
+                  categories: new Set(),
+                  difficulties: new Set(),
+                };
+              }
+              commandStats[cmd].total++;
+              if (answer.correcta) commandStats[cmd].correct++;
+              if (answer.categoria)
+                commandStats[cmd].categories.add(answer.categoria);
+              if (answer.dificultad)
+                commandStats[cmd].difficulties.add(answer.dificultad);
+            });
+
+            // Estadísticas por categoría
+            if (answer.categoria) {
+              if (!categoryStats[answer.categoria]) {
+                categoryStats[answer.categoria] = { correct: 0, total: 0 };
+              }
+              categoryStats[answer.categoria].total++;
+              if (answer.correcta) categoryStats[answer.categoria].correct++;
+            }
+
+            // Estadísticas por dificultad
+            if (answer.dificultad) {
+              if (!difficultyStats[answer.dificultad]) {
+                difficultyStats[answer.dificultad] = { correct: 0, total: 0 };
+              }
+              difficultyStats[answer.dificultad].total++;
+              if (answer.correcta) difficultyStats[answer.dificultad].correct++;
+            }
+          });
+        });
+
+        // Actualizar resumen
+        document.getElementById("success-rate").textContent =
+          totalQuestions > 0
+            ? Math.round((correctAnswers / totalQuestions) * 100) + "%"
+            : "0%";
+        document.getElementById("attempts").textContent = totalQuestions;
+
+        // Mostrar estadísticas por comando (filtradas y ordenadas)
+        const commandsContainer = document.getElementById("commands-stats");
+        commandsContainer.innerHTML = ""; // Limpiar el mensaje de carga
+
+        // Filtrar comandos con al menos un acierto y ordenar de peor a mejor porcentaje
+        const filteredCommands = Object.entries(commandStats)
+          .filter(([cmd, stats]) => stats.correct > 0) // Solo comandos con aciertos
+          .sort((a, b) => {
+            const percentageA = (a[1].correct / a[1].total) * 100;
+            const percentageB = (b[1].correct / b[1].total) * 100;
+            return percentageA - percentageB; // Orden ascendente (peor a mejor)
+          });
+
+        if (filteredCommands.length === 0) {
+          commandsContainer.innerHTML =
+            '<div class="no-data">No hay datos de comandos con aciertos</div>';
+        } else {
+          filteredCommands.forEach(([cmd, stats]) => {
+            const percentage = Math.round((stats.correct / stats.total) * 100);
+            const color = getPercentageColor(percentage);
+
+            const card = document.createElement("div");
+            card.className = "command-card";
+
+            const commandName = document.createElement("div");
+            commandName.className = "command-name";
+            commandName.textContent = cmd;
+
+            // Añadir etiquetas de categoría
+            stats.categories.forEach((cat) => {
+              const catTag = document.createElement("span");
+              catTag.className = "category-tag";
+              catTag.textContent = cat;
+              commandName.appendChild(catTag);
+            });
+
+            // Añadir etiquetas de dificultad
+            stats.difficulties.forEach((diff) => {
+              const diffTag = document.createElement("span");
+              diffTag.className = "difficulty-tag " + diff;
+              diffTag.textContent = diff;
+              commandName.appendChild(diffTag);
+            });
+
+            const progressContainer = document.createElement("div");
+            progressContainer.className = "progress-container";
+
+            const progressBar = document.createElement("div");
+            progressBar.className = "progress-bar";
+            progressBar.style.width = `${percentage}%`;
+            progressBar.textContent = `${percentage}%`;
+
+            progressContainer.appendChild(progressBar);
+
+            card.appendChild(commandName);
+            card.appendChild(progressContainer);
+
+            commandsContainer.appendChild(card);
+          });
+        }
+
+        // Mostrar estadísticas por categoría
+        const categoryContainer = document.getElementById("category-stats");
+        Object.entries(categoryStats)
+          .sort((a, b) => b[1].total - a[1].total)
+          .forEach(([category, stats]) => {
+            const percentage = Math.round((stats.correct / stats.total) * 100);
+            const color = getPercentageColor(percentage);
+
+            const card = document.createElement("div");
+            card.className = "command-card";
+
+            const categoryName = document.createElement("div");
+            categoryName.className = "command-name";
+            categoryName.textContent = category;
+
+            const progressContainer = document.createElement("div");
+            progressContainer.className = "progress-container";
+
+            const progressBar = document.createElement("div");
+            progressBar.className = "progress-bar";
+            progressBar.style.width = `${percentage}%`;
+            progressBar.style.backgroundColor = color;
+            progressBar.textContent = `${percentage}%`;
+
+            progressContainer.appendChild(progressBar);
+
+            const statsInfo = document.createElement("div");
+            statsInfo.className = "stats-info";
+            statsInfo.innerHTML = `
+                    <span>Intentos: ${stats.total}</span>
+                    <span>Aciertos: ${stats.correct} / ${stats.total}</span>
+                `;
+
+            card.appendChild(categoryName);
+            card.appendChild(progressContainer);
+            card.appendChild(statsInfo);
+
+            categoryContainer.appendChild(card);
+          });
+
+        // Mostrar estadísticas por dificultad
+        const difficultyContainer = document.getElementById("difficulty-stats");
+        const difficultyOrder = { baja: 1, media: 2, alta: 3 };
+        Object.entries(difficultyStats)
+          .sort((a, b) => difficultyOrder[a[0]] - difficultyOrder[b[0]])
+          .forEach(([difficulty, stats]) => {
+            const percentage = Math.round((stats.correct / stats.total) * 100);
+            const color = getPercentageColor(percentage);
+
+            const card = document.createElement("div");
+            card.className = "command-card";
+
+            const difficultyName = document.createElement("div");
+            difficultyName.className = "command-name";
+            difficultyName.textContent =
+              difficulty.charAt(0).toUpperCase() + difficulty.slice(1);
+
+            const progressContainer = document.createElement("div");
+            progressContainer.className = "progress-container";
+
+            const progressBar = document.createElement("div");
+            progressBar.className = "progress-bar";
+            progressBar.style.width = `${percentage}%`;
+            progressBar.style.backgroundColor = color;
+            progressBar.textContent = `${percentage}%`;
+
+            progressContainer.appendChild(progressBar);
+
+            const statsInfo = document.createElement("div");
+            statsInfo.className = "stats-info";
+            statsInfo.innerHTML = `
+                    <span>Intentos: ${stats.total}</span>
+                    <span>Aciertos: ${stats.correct} / ${stats.total}</span>
+                `;
+
+            card.appendChild(difficultyName);
+            card.appendChild(progressContainer);
+            card.appendChild(statsInfo);
+
+            difficultyContainer.appendChild(card);
+          });
+
+        // Función para obtener color según el porcentaje
+        function getPercentageColor(percentage) {
+          if (percentage < 30) return "#f44336"; // Rojo
+          if (percentage < 60) return "#ff9800"; // Naranja
+          if (percentage < 80) return "#ffc107"; // Amarillo
+          return "#4CAF50"; // Verde
+        }
+      });
+    </script>
+  </body>
+</html>

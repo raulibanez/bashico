@@ -1,0 +1,197 @@
+*{
+  font-family: 'Inter', sans-serif;
+}
+
+:root {
+  --font-console: "Fira Mono", Consolas, Menlo, Monaco, "Courier New", Courier,
+    monospace;
+}
+
+#question-container h2 {
+  text-align:center;
+  color: white;
+  margin-top: 20px;
+  margin-bottom: 30px;
+}
+
+.question-item {
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  box-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+}
+
+.question-item:hover {
+  transform: scale(1.05);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.question-id {
+  font-weight: bold;
+  color: var(--color-text);
+}
+
+.question-difficulty {
+  max-width: 97%;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.question-difficulty.baja {
+  background-color: #c7edd0;
+  color: #155724;
+}
+
+.question-difficulty.media {
+  background-color: #fff3cd;
+  color: #856404;
+}
+
+.question-difficulty.alta {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+.question-category {
+  font-size: 12px;
+  background: #f7d6d5;
+  padding: 3px 8px;
+  border-radius: 12px;
+  color: #c21511;
+}
+
+.question-text {
+  margin: 10px 0;
+  line-height: 1.5;
+}
+
+.question-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.edit-btn, .cancel-btn, .save-btn, .delete-btn {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.edit-btn {
+  background: #d76d77;
+  color: white;
+}
+
+.edit-btn:hover {
+  background-color: #a34750;
+}
+
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-group input, 
+.form-group textarea, 
+.form-group select {
+  max-width: 97%;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.form-group textarea {
+  min-height: 80px;
+  max-width: 97%;
+  resize: vertical;
+}
+
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-row .form-group {
+  flex: 1;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cancel-btn {
+  background-color: #f1f1f1;
+  color: var(--color-text);
+}
+
+.cancel-btn:hover {
+  background-color: #e2e2e2;
+}
+
+.save-btn {
+  background-color: #28a745;
+  color: white;
+}
+
+.save-btn:hover {
+  background-color: #218838;
+}
+
+.delete-btn {
+  margin-left: 10px;
+  background-color: #dc3545;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+#add-btn {
+  background-color: rgba(238, 238, 238, 1);
+  color: black;
+  font-size: 18px;
+}
+
+#back-btn {
+  background-color: rgba(238, 238, 238, 1);
+  color: black;
+  font-size: 18px;
+}
+
+#back-btn:hover, #add-btn:hover {
+  background: #6c757d;
+  color:white;
+}
+
+.modal {
+  max-width: 50rem;
+  width: 50rem;
+  max-height: 45rem;
+  overflow: auto;
+}

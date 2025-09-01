@@ -1,0 +1,186 @@
+{
+  "preguntas": {
+    "1": {
+      "texto": "Muestra los archivos del directorio actual (sin argumentos).",
+      "respuestas": ["ls"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["ls"],
+      "explicacion": "Debes usar el comando ls para poder ver lo que hay donde estas.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "2": {
+      "texto": "Sube al directorio padre.",
+      "respuestas": ["cd .."],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["cd"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/subdir$",
+        "inicial": null
+      }
+    },
+    "3": {
+      "texto": "¿Cómo puedes mostrar el historial de comandos?",
+      "respuestas": ["history"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["history"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "4": {
+      "texto": "¿Cómo puedes mostrar la fecha y hora del sistema?",
+      "respuestas": ["date"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["date"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "5": {
+      "texto": "¿Cómo puedes mostrar el calendario del mes actual?",
+      "respuestas": ["cal"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["cal"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "6": {
+      "texto": "¿Cómo puedes mostrar quién está conectado al sistema?",
+      "respuestas": ["who"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["who"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "7": {
+      "texto": "¿Cómo puedes mostrar el nombre de usuario actual?",
+      "respuestas": ["whoami"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["whoami"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "8": {
+      "texto": "¿Cómo puedes mostrar los IDs del usuario actual y sus grupos?",
+      "respuestas": ["id"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["id"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "9": {
+      "texto": "¿Cómo puedes borrar la pantalla de la terminal?",
+      "respuestas": ["clear"],
+      "dificultad": "baja",
+      "categoria": "comandos",
+      "comandos": ["clear"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "10": {
+      "texto": "Muestra únicamente las líneas del archivo log.txt que contienen la palabra ERROR.",
+      "respuestas": ["grep ERROR log.txt", "cat log.txt | grep ERROR"],
+      "dificultad": "media",
+      "categoria": "búsqueda",
+      "comandos": ["grep", "cat"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\nlog.txt archivo.txt"
+      }
+    },
+    "11": {
+      "texto": "Muestra el contenido del archivo documento.txt y almacenalo en informe.txt",
+      "respuestas": ["cat documento.txt > informe.txt"],
+      "dificultad": "media",
+      "categoria": "redireccion",
+      "comandos": ["cat"],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\ndocumento.txt informe.txt"
+      }
+    },
+    "12": {
+      "texto": "¿Cómo ejecutas un script 'script.sh' en segundo plano y rediriges su salida a 'log.txt', pero sin que te moleste su error?",
+      "respuestas": ["./script.sh > log.txt 2>/dev/null &"],
+      "dificultad": "alta",
+      "categoria": "redireccion",
+      "comandos": [],
+      "explicacion": "'&' lo pone en segundo plano, '> log.txt' redirige stdout, y '2>/dev/null' silencia stderr. Si no sabes esto, te pillé.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\nmalo.sh"
+      }
+    },
+    "13": {
+      "texto": "¿Qué comando usas para matar un proceso con PID 1234, pero asegurándote de que no quede zombi?",
+      "respuestas": ["kill -9 1234"],
+      "dificultad": "media",
+      "categoria": "procesos",
+      "comandos": ["kill"],
+      "explicacion": "El 'kill -9' envía SIGKILL, que forza la terminación inmediata. Los procesos zombis no sobreviven a esto.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ps\nPID TTY TIME CMD\n1234 pts/0 00:00:01 bash"
+      }
+    },
+    "14": {
+      "texto": "¿Cómo muestras solo los primeros 3 líneas de un archivo 'notas.txt'?",
+      "respuestas": ["head -n 3 notas.txt", "head -3 notas.txt"],
+      "dificultad": "baja",
+      "categoria": "procesamiento",
+      "comandos": ["head"],
+      "explicacion": "'head -n 3' muestra las primeras 3 líneas. Sin el '-n', te da 10 por defecto.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\nnotas.txt"
+      }
+    },
+    "15": {
+      "texto": "¿Cómo borras un directorio 'basura' que tiene archivos dentro sin que te pida confirmación?",
+      "respuestas": ["rm -rf basura"],
+      "dificultad": "media",
+      "categoria": "archivos",
+      "comandos": ["rm"],
+      "explicacion": "'rm -r' borra recursivamente, y '-f' fuerza sin preguntar. Cuidado, que esto no perdona.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\nbasura"
+      }
+    },
+    "16": {
+      "texto": "¿Qué comando usas para ver el directorio en el que estás ahora mismo?",
+      "respuestas": ["pwd"],
+      "dificultad": "baja",
+      "categoria": "navegación",
+      "comandos": ["pwd"],
+      "explicacion": "'/home/user' no es un comando, es una ruta. 'pwd' te dice dónde estás sin rodeos.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    }
+  }
+}

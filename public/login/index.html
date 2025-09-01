@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login con Supabase</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #3a1c71, #d76d77, #ffaf7b);
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            width: 70%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #3b82f6;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin-bottom: 10px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+        button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-bottom: 10px;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #2563eb;
+        }
+
+        .message {
+            position: fixed;
+            top: 15px;
+            margin-top: 15px;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .success {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .error {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        #user-info h2 {
+            font-size: 1.25rem;
+            color: #10b981;
+        }
+
+        #logout-btn {
+            background: #ef4444;
+        }
+
+        #logout-btn:hover {
+            background: #dc2626;
+        }
+      
+      .container {
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div>
+            <h1>🔐 Iniciar sesión</h1>
+        
+            <div id="login-form">
+                <input type="email" id="email" placeholder="Email" required>
+                <input type="password" id="password" placeholder="Contraseña" required>
+                <button id="login-btn">Iniciar Sesión</button>
+            </div>
+        </div>
+    </div>
+    <div id="message" class="message" style="display: none;"></div> 
+    
+
+    <!-- Incluye Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.3/dist/umd/supabase.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        const { createClient } = supabase;
+        const supabaseUrl = 'https://mkheyipvpaosqueyjtrc.supabase.co';
+        const supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1raGV5aXB2cGFvc3F1ZXlqdHJjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NDI5Nzg5NjgsImV4cCI6MjA1ODU1NDk2OH0.lgS4BBH_dFFLT_FQ8GpsmO95SRM3483w-JXcB_65xgE';
+        supabase = createClient(supabaseUrl, supabaseKey);
+
+        async function checkSession() {
+            const { data: { user } } = await supabase.auth.getUser();
+            if (user) {
+              location.replace('/')
+            } else {
+              $('body').css("display", "flex");
+            }
+          console.log(user)
+        }
+
+        async function login() {
+            const email = $('#email').val();
+            const password = $('#password').val();
+
+            const { data, error } = await supabase.auth.signInWithPassword({
+                email: email,
+                password: password
+            });
+
+            if (error) {
+                console.error('Error detallado:', error);
+                showMessage(error.message, 'error');
+            } else {
+                showMessage('Login exitoso!', 'success');
+                checkSession();
+            }
+        }
+
+        async function signup() {
+            const email = $('#email').val();
+            const password = $('#password').val();
+
+            const { data, error } = await supabase.auth.signUp({
+                email: email,
+                password: password
+            });
+
+            if (error) {
+                showMessage(error.message, 'error');
+            } else {
+                showMessage('📩 ¡Registro exitoso! Verifica tu email.', 'success');
+            }
+        }
+
+        async function logout() {
+            const { error } = await supabase.auth.signOut();
+            if (error) {
+                showMessage(error.message, 'error');
+            } else {
+                showMessage('👋 ¡Sesión cerrada!', 'success');
+                $('#login-form').show();
+            }
+        }
+
+        function showMessage(text, type) {
+            $('#message')
+                .text(text)
+                .removeClass()
+                .addClass(`message ${type}`)
+                .show()
+                .delay(5000)
+                .hide(0);
+        }
+
+        $(document).ready(function() {
+            $('body').css('display', 'none')
+            checkSession();
+            $('#login-btn').on('click', login);
+        });
+    </script>
+</body>
+</html>

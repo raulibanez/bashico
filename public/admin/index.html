@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BashICO - Administración</title>
+    <link rel="stylesheet" href="style.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <div class="button-container">
+      <button class="boton-btn" id="back-btn" onclick="goBack()">←</button>
+      <button class="boton-btn" id="add-btn" onclick="addNewQuestion()">+</button>
+    </div>
+    
+    <div id="question-container">
+      <h2>📝 Administración de Preguntas</h2>
+      <div id="questions-list"></div>
+    </div>
+    
+    <!-- Modal para editar/agregar preguntas -->
+    <div class="modal-container" id="editModalContainer" style="display: none; overflow: hidden;">
+      <div class="modal" id="editModal" style="max-width: 600px; overflow-y: auto;">
+        <div class="modal-header">
+          <h2 id="modalTitle">Editar Pregunta</h2>
+          <button class="close-button" onclick="closeEditModal()">&times;</button>
+        </div>
+        <div class="modal-content">
+          <form id="questionForm">
+            <input type="hidden" id="questionId">
+            
+            <div class="form-group">
+              <label for="questionText">Texto de la pregunta:</label>
+              <textarea id="questionText" required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="questionAnswers">Respuestas correctas (una por línea):</label>
+              <textarea id="questionAnswers" required></textarea>
+            </div>
+            
+            <div class="form-group">
+              <label for="questionExplanation">Explicación (opcional):</label>
+              <textarea id="questionExplanation"></textarea>
+            </div>
+            
+            <div class="form-row">
+              <div class="form-group">
+                <label for="questionDifficulty">Dificultad:</label>
+                <select id="questionDifficulty" required>
+                  <option value="baja">Baja</option>
+                  <option value="media">Media</option>
+                  <option value="alta">Alta</option>
+                </select>
+              </div>
+              
+              <div class="form-group">
+                <label for="questionCategory">Categoria:</label>
+                <select id="questionCategory" required>
+                  <option value="navegacion">navegacion</option>
+                  <option value="archivos">archivos</option>
+                  <option value="permisos">permisos</option>
+                  <option value="procesos">procesos</option>
+                  <option value="usuarios">usuarios</option>
+                  <option value="redes">redes</option>
+                  <option value="monitoreo">monitoreo</option>
+                  <option value="compresion">compresion</option>
+                  <option value="scripts">scripts</option>
+                  <option value="paquetes">paquetes</option>
+                </select>
+              </div>
+            </div>
+            
+            <div class="form-group">
+              <label for="questionCommands">Comandos relacionados (separados por comas):</label>
+              <input type="text" id="questionCommands">
+            </div>
+            
+            <div class="form-group">
+              <label for="terminalPrompt">Prompt de terminal:</label>
+              <input type="text" id="terminalPrompt" required>
+            </div>
+            
+            <div class="form-group">
+              <label for="terminalInitial">Contenido inicial del terminal (opcional):</label>
+              <textarea id="terminalInitial" style="font-family: var(--font-console)"></textarea>
+              <small>Usa &lt;prompt&gt;texto&lt;/prompt&gt; para resaltar el prompt</small>
+            </div>
+            
+            <div class="form-actions">
+              <button type="button" class="cancel-btn" onclick="closeEditModal()">Cancelar</button>
+              <button type="submit" class="save-btn" onclick="saveQuestion()">Guardar</button>
+              <button type="button" class="delete-btn" id="deleteBtn" onclick="deleteQuestion()">Eliminar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div id="footer-text">
+      &copy; 2025 Desarrollado por
+      <a href="https://github.com/xgbdev" target="_blank" rel="noopener"
+        >@xgbdev</a
+      > & <a href="https://github.com/raulibanez" target="_blank" rel="noopener"
+        >@raulibanez</a
+      >
+    </div>
+  </body>
+</html>

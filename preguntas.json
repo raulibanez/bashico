@@ -1,0 +1,203 @@
+{
+  "preguntas": {
+    "1": {
+      "texto": "Muestra los archivos del directorio actual (sin argumentos).",
+      "respuestas": [
+        "ls"
+      ],
+      "dificultad": "baja",
+      "categoria": "navegacion",
+      "comandos": [
+        "ls"
+      ],
+      "explicacion": "Debes usar el comando ls para poder ver lo que hay donde estas.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": ""
+      }
+    },
+    "2": {
+      "texto": "Sube al directorio padre.",
+      "respuestas": [
+        "cd .."
+      ],
+      "dificultad": "baja",
+      "categoria": "navegacion",
+      "comandos": [
+        "cd"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/subdir$",
+        "inicial": null
+      }
+    },
+    "3": {
+      "texto": "¿Cómo puedes mostrar el historial de comandos?",
+      "respuestas": [
+        "history"
+      ],
+      "dificultad": "baja",
+      "categoria": "scripting",
+      "comandos": [
+        "history"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "4": {
+      "texto": "¿Cómo puedes mostrar la fecha y hora del sistema?",
+      "respuestas": [
+        "date"
+      ],
+      "dificultad": "baja",
+      "categoria": "monitoreo",
+      "comandos": [
+        "date"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "5": {
+      "texto": "¿Cómo puedes mostrar el calendario del mes actual?",
+      "respuestas": [
+        "cal"
+      ],
+      "dificultad": "baja",
+      "categoria": "monitoreo",
+      "comandos": [
+        "cal"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "6": {
+      "texto": "¿Cómo puedes mostrar quién está conectado al sistema?",
+      "respuestas": [
+        "who"
+      ],
+      "dificultad": "baja",
+      "categoria": "usuarios",
+      "comandos": [
+        "who"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "7": {
+      "texto": "¿Cómo puedes mostrar el nombre de usuario actual?",
+      "respuestas": [
+        "whoami"
+      ],
+      "dificultad": "baja",
+      "categoria": "usuarios",
+      "comandos": [
+        "whoami"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "8": {
+      "texto": "¿Cómo puedes mostrar los IDs del usuario actual y sus grupos?",
+      "respuestas": [
+        "id"
+      ],
+      "dificultad": "baja",
+      "categoria": "usuarios",
+      "comandos": [
+        "id"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "9": {
+      "texto": "¿Cómo puedes borrar la pantalla de la terminal?",
+      "respuestas": [
+        "clear"
+      ],
+      "dificultad": "baja",
+      "categoria": "navegacion",
+      "comandos": [
+        "clear"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": null
+      }
+    },
+    "11": {
+      "texto": "Muestra el contenido del archivo documento.txt y almacenalo en informe.txt",
+      "respuestas": [
+        "cat documento.txt > informe.txt"
+      ],
+      "dificultad": "media",
+      "categoria": "archivos",
+      "comandos": [
+        "cat"
+      ],
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\ndocumento.txt informe.txt"
+      }
+    },
+    "12": {
+      "texto": "¿Cómo ejecutas un script 'script.sh' en segundo plano y rediriges su salida a 'log.txt', pero sin que te moleste su error?",
+      "respuestas": [
+        "./script.sh > log.txt 2>/dev/null &"
+      ],
+      "dificultad": "alta",
+      "categoria": "archivos",
+      "comandos": [
+        ""
+      ],
+      "explicacion": "'&' lo pone en segundo plano, '> log.txt' redirige stdout, y '2>/dev/null' silencia stderr. Si no sabes esto, te pillé.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ls\nscript.sh"
+      }
+    },
+    "13": {
+      "texto": "¿Qué comando usas para matar un proceso con PID 1234, pero asegurándote de que no quede zombi?",
+      "respuestas": [
+        "kill -9 1234"
+      ],
+      "dificultad": "media",
+      "categoria": "procesos",
+      "comandos": [
+        "kill"
+      ],
+      "explicacion": "El 'kill -9' envía SIGKILL, que forza la terminación inmediata. Los procesos zombis no sobreviven a esto.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> ps\nPID  TTY   TIME     CMD\n1234 pts/0 00:00:01 bash"
+      }
+    },
+    "14": {
+      "texto": "¿Cuál es la carga media del sistema en los últimos 5 minutos?",
+      "respuestas": [
+        "0.05"
+      ],
+      "dificultad": "media",
+      "categoria": "monitoreo",
+      "comandos": [
+        "top"
+      ],
+      "explicacion": "La carga promedio del sistema en top muestra los valores promedios del último minuto, últimos 5 minutos y últimos 15 minutos.",
+      "terminal": {
+        "prompt": "vboxuser@Ubuntu:~/$",
+        "inicial": "<prompt>vboxuser@Ubuntu:~/$</prompt> top<cmdbash>\ntop - 10:01:36 up 32 min,  1 user,  load average: 0.05, 0.01, 0.06\nTasks: 227 total,   1 running, 226 sleeping,   0 stopped,   0 zombie\n%Cpu(s):  0.0 us,  1.3 sy,  0.0 ni, 97.4 id,  1.3 wa,  0.0 hi,  0.0 si,  0.0\nMiB Mem :   2971.7 total,    163.6 free,   1136.9 used,   1892.9 buff/cache \nMiB Swap:      0.0 total,      0.0 free,      0.0 used.   1834.9 avail Mem \n\n    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ \n  16291 vboxuser  20   0   14520   5652   3476 R   9.1   0.2   0:00.01 \n      1 root      20   0   23408  13936   9328 S   0.0   0.5   0:01.65 \n      2 root      20   0       0      0      0 S   0.0   0.0   0:00.01 \n      3 root      20   0       0      0      0 S   0.0   0.0   0:00.00 \n      4 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 \n      5 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 \n      6 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 \n      7 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 \n     10 root       0 -20       0      0      0 I   0.0   0.0   0:00.00 </cmdbash>"
+      }
+    }
+  }
+}
